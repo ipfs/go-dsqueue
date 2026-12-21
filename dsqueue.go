@@ -86,7 +86,7 @@ func (q *DSQueue) Close() error {
 			timeoutCh = timeout.C
 		}
 		select {
-		case <-q.closed:
+		case err = <-q.closed:
 		case <-timeoutCh:
 			q.cancel() // force immediate shutdown
 			err = <-q.closed
